@@ -10,7 +10,7 @@ An end-to-end Machine Learning-based Django web application developed to predict
 - **13 Input Features:** Uses vehicle details including brand, year, kilometers driven, fuel type, transmission, mileage, engine capacity, power, torque, and seating capacity.
 - **Interactive Web Interface:** Allows users to enter vehicle details and generate instant predictions.
 - **Data Preprocessing:** Includes feature cleaning, categorical encoding, and feature scaling.
-- **Model Comparison:** Evaluates Linear Regression and Random Forest Regressor.
+- **Model Comparison:** Evaluates Linear Regression and Random Forest Regressor
 - **Model Evaluation:** Uses MAE, MSE, RMSE, and R² Score to compare model performance.
 
 ## Tech Stack
