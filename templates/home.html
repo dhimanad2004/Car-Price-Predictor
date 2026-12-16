@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Car Price Predictor</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /****************************************************
+                    GLOBAL STYLES
+        *****************************************************/
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /****************************************************
+                    ANIMATED BACKGROUND
+        *****************************************************/
+        body::before {
+            content: "";
+            position: fixed;
+            top: -30%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: #2563eb;
+            filter: blur(160px);
+            opacity: .25;
+            animation: moveOne 14s infinite alternate;
+            z-index: -3;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            right: -10%;
+            bottom: -20%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: #14b8a6;
+            filter: blur(160px);
+            opacity: .18;
+            animation: moveTwo 16s infinite alternate;
+            z-index: -3;
+        }
+
+        @keyframes moveOne {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(180px, 120px); }
+        }
+
+        @keyframes moveTwo {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-160px, -120px); }
+        }
+
+        /****************************************************
+                    MAIN CONTAINER
+        *****************************************************/
+        .container {
+            width: 95%;
+            max-width: 1450px;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        /****************************************************
+                    HEADER
+        *****************************************************/
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            animation: fadeDown 1s;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 40px;
+            color: #3b82f6;
+        }
+
+        .logo h1 {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-top: 4px;
+        }
+
+        .ai-badge {
+            padding: 10px 18px;
+            border-radius: 30px;
+            background: rgba(59, 130, 246, .15);
+            border: 1px solid rgba(59, 130, 246, .5);
+            color: #60a5fa;
+            font-weight: 600;
+        }
+
+        /****************************************************
+                    MAIN GRID
+        *****************************************************/
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /****************************************************
+                    LEFT PANEL
+        *****************************************************/
+        .left-panel {
+            animation: slideLeft 1s;
+        }
+
+        .hero-title {
+            font-size: 50px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: #60a5fa;
+        }
+
+        .hero-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 22px;
+            background: rgba(255, 255, 255, .05);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            transition: .35s;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+        }
+
+        .feature i {
+            font-size: 28px;
+            color: #3b82f6;
+            margin-bottom: 12px;
+        }
+
+        .feature h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .car-box {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .car-box img {
+            width: 100%;
+            max-width: 620px;
+            border-radius: 20px;
+            animation: floatCar 4s ease-in-out infinite;
+            filter: drop-shadow(0px 20px 30px rgba(0, 0, 0, .6));
+        }
+
+        @keyframes floatCar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-18px); }
+        }
+
+        /****************************************************
+                    RIGHT PANEL (FORM CARD)
+        *****************************************************/
+        .right-panel {
+            animation: slideRight 1s;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, .06);
+            backdrop-filter: blur(16px);
+            border-radius: 25px;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+        }
+
+        .form-card h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .form-card p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #dbeafe;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .08);
+            color: white;
+            font-size: 15px;
+            transition: .35s;
+            border: 2px solid transparent;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 20px rgba(59, 130, 246, .35);
+            transform: translateY(-2px);
+        }
+
+        /*********************************************
+                    PREDICT BUTTON
+        *********************************************/
+        .predict-btn {
+            margin-top: 10px;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            outline: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: white;
+            cursor: pointer;
+            transition: .35s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, .45);
+        }
+
+        .predict-btn:active {
+            transform: scale(.97);
+        }
+
+        /*********************************************
+                    RESULT CARD
+        *********************************************/
+        .result-card {
+            margin-top: 28px;
+            padding: 24px;
+            border-radius: 18px;
+            background: rgba(16, 185, 129, .12);
+            border: 1px solid rgba(16, 185, 129, .4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeUp .8s;
+            text-align: center;
+        }
+
+        .result-card h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #d1fae5;
+        }
+
+        .result-card h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #34d399;
+        }
+
+        /*********************************************
+                    ANIMATIONS & RESPONSIVE
+        *********************************************/
+        @keyframes fadeDown {
+            0% { opacity: 0; transform: translateY(-40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideLeft {
+            0% { opacity: 0; transform: translateX(-70px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideRight {
+            0% { opacity: 0; transform: translateX(70px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @media(max-width: 1200px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .left-panel { text-align: center; }
+            .features { margin-top: 30px; }
+            .car-box { margin-bottom: 40px; }
+        }
+
+        @media(max-width: 768px) {
+            .hero-title { font-size: 36px; }
+            .row { grid-template-columns: 1fr; }
+            .form-card { padding: 25px; }
+            .logo h1 { font-size: 26px; }
+            header { flex-direction: column; gap: 20px; }
+        }
+
+        @media(max-width: 500px) {
+            .hero-title { font-size: 30px; }
+            .feature { padding: 18px; }
+            .features { grid-template-columns: 1fr; }
+            .form-card { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-car-side"></i>
+            <div>
+                <h1>AI Car Price Predictor</h1>
+                <p class="subtitle">Predict your vehicle's resale value using Machine Learning</p>
+            </div>
+        </div>
+
+        <div class="ai-badge">
+            <i class="fa-solid fa-robot"></i> Powered by Random Forest
+        </div>
+    </header>
+
+    <div class="main-grid">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <h1 class="hero-title">
+                Know Your Car's <span>True Market Price</span>
+            </h1>
+            <p class="hero-text">
+                Our AI model analyzes vehicle specifications, ownership history, fuel type, brand, engine performance, and multiple key factors to estimate a realistic resale value.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>Machine Learning</h3>
+                    <p>Random Forest model trained on thousands of real car listings.</p>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h3>Accurate Prediction</h3>
+                    <p>Predicts selling price using historical vehicle data.</p>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <h3>Fast Results</h3>
+                    <p>Get an estimated resale value within seconds.</p>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Reliable</h3>
+                    <p>Consistent predictions with data preprocessing and scaling.</p>
+                </div>
+            </div>
+
+            <div class="car-box">
+                <img src="https://hips.hearstapps.com/hmg-prod/images/roa100123fea-mustang-darkhorse-039-655c0b35b3c3d.jpg?crop=1.00xw:0.752xh;0,0.161xh&resize=1800:*" alt="Ford Mustang Dark Horse">
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL (FORM) -->
+        <div class="right-panel">
+            <div class="form-card">
+                <h2>Predict Selling Price</h2>
+                <p>Fill in the vehicle details below.</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Row 1: Brand & Year -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Brand</label>
+                            <select name="brand" required>
+                                <option value="">--Select Brand--</option>
+                                <option>Maruti</option>
+                                <option>Skoda</option>
+                                <option>Hyundai</option>
+                                <option>Toyota</option>
+                                <option>Ford</option>
+                                <option>Renault</option>
+                                <option>Mahindra</option>
+                                <option>Honda</option>
+                                <option>Tata</option>
+                                <option>Chevrolet</option>
+                                <option>Datsun</option>
+                                <option>Jeep</option>
+                                <option>Mercedes-Benz</option>
+                                <option>Mitsubishi</option>
+                                <option>Audi</option>
+                                <option>Volkswagen</option>
+                                <option>BMW</option>
+                                <option>Nissan</option>
+                                <option>Lexus</option>
+                                <option>Jaguar</option>
+                                <option>Land Rover</option>
+                                <option>MG</option>
+                                <option>Volvo</option>
+                                <option>Daewoo</option>
+                                <option>Kia</option>
+                                <option>Fiat</option>
+                                <option>Force</option>
+                                <option>Ambassador</option>
+                                <option>Ashok</option>
+                                <option>Isuzu</option>
+                                <option>Opel</option>
+                                <option>Peugeot</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Manufacturing Year</label>
+                            <input type="number" name="year" placeholder="2018" required>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: KM Driven & Fuel -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Kilometers Driven</label>
+                            <input type="number" name="km_driven" placeholder="50000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Fuel Type</label>
+                            <select name="fuel" required>
+                                <option value="">--Select Fuel--</option>
+                                <option>Petrol</option>
+                                <option>Diesel</option>
+                                <option>CNG</option>
+                                <option>LPG</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Seller Type & Transmission -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Seller Type</label>
+                            <select name="seller_type" required>
+                                <option value="">--Select Seller--</option>
+                                <option>Individual</option>
+                                <option>Dealer</option>
+                                <option>Trustmark Dealer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Transmission</label>
+                            <select name="transmission" required>
+                                <option value="">--Select Transmission--</option>
+                                <option>Manual</option>
+                                <option>Automatic</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Owner & Mileage -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Owner</label>
+                            <select name="owner" required>
+                                <option value="">--Select Owner--</option>
+                                <option>First Owner</option>
+                                <option>Second Owner</option>
+                                <option>Third Owner</option>
+                                <option>Fourth & Above Owner</option>
+                                <option>Test Drive Car</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mileage (km/l)</label>
+                            <input type="number" step="0.01" name="mileage" placeholder="22.5" required>
+                        </div>
+                    </div>
+
+                    <!-- Row 5: Engine & Max Power -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Engine (CC)</label>
+                            <input type="number" name="engine" placeholder="1248" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Max Power (BHP)</label>
+                            <input type="number" step="0.01" name="max_power" placeholder="74" required>
+                        </div>
+                    </div>
+
+                    <!-- Row 6: Torque & Torque RPM -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Torque (Nm)</label>
+                            <input type="number" step="0.01" name="torque_nm" placeholder="190" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Torque at RPM</label>
+                            <input type="number" step="0.01" name="torque_rpm" placeholder="2000" required>
+                        </div>
+                    </div>
+
+                    <!-- Row 7: Seats -->
+                    <div class="form-group">
+                        <label>Seats</label>
+                        <select name="seats" required>
+                            <option value="">--Select Seats--</option>
+                            <option>2</option>
+                            <option>4</option>
+                            <option>5</option>
+                            <option>6</option>
+                            <option>7</option>
+                            <option>8</option>
+                            <option>9</option>
+                            <option>10</option>
+                            <option>14</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="predict-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Car Price
+                    </button>
+                </form>
+
+                <!-- RESULT CARD -->
+                {% if prediction %}
+                <div class="result-card">
+                    <h3>Estimated Selling Price</h3>
+                    <h1>₹ {{ prediction }}</h1>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Smooth interaction effect for form inputs
+    const inputs = document.querySelectorAll("input, select");
+
+    inputs.forEach(input => {
+        input.addEventListener("focus", function() {
+            this.parentElement.style.transform = "translateY(-3px)";
+        });
+
+        input.addEventListener("blur", function() {
+            this.parentElement.style.transform = "translateY(0px)";
+        });
+    });
+</script>
+
+</body>
+</html>

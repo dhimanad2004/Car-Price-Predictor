@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Prediction</title>
+</head>
+<body>
+
+    <h1>Car Price Prediction</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Brand</label><br>
+        <select name="brand" required>
+            <option value="">--Select Brand--</option>
+            <option>Maruti</option>
+            <option>Skoda</option>
+            <option>Hyundai</option>
+            <option>Toyota</option>
+            <option>Ford</option>
+            <option>Renault</option>
+            <option>Mahindra</option>
+            <option>Honda</option>
+            <option>Tata</option>
+            <option>Chevrolet</option>
+            <option>Datsun</option>
+            <option>Jeep</option>
+            <option>Mercedes-Benz</option>
+            <option>Mitsubishi</option>
+            <option>Audi</option>
+            <option>Volkswagen</option>
+            <option>BMW</option>
+            <option>Nissan</option>
+            <option>Lexus</option>
+            <option>Jaguar</option>
+            <option>Land</option>
+            <option>MG</option>
+            <option>Volvo</option>
+            <option>Daewoo</option>
+            <option>Kia</option>
+            <option>Fiat</option>
+            <option>Force</option>
+            <option>Ambassador</option>
+            <option>Ashok</option>
+            <option>Isuzu</option>
+            <option>Opel</option>
+            <option>Peugeot</option>
+        </select>
+
+        <br><br>
+
+        <label>Manufacturing Year</label><br>
+        <input type="number" name="year" placeholder="2018" required>
+
+        <br><br>
+
+        <label>Kilometers Driven</label><br>
+        <input type="number" name="km_driven" placeholder="50000" required>
+
+        <br><br>
+
+        <label>Fuel Type</label><br>
+        <select name="fuel" required>
+            <option value="">--Select Fuel--</option>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>CNG</option>
+            <option>LPG</option>
+        </select>
+
+        <br><br>
+
+        <label>Seller Type</label><br>
+        <select name="seller_type" required>
+            <option value="">--Select Seller Type--</option>
+            <option>Individual</option>
+            <option>Dealer</option>
+            <option>Trustmark Dealer</option>
+        </select>
+
+        <br><br>
+
+        <label>Transmission</label><br>
+        <select name="transmission" required>
+            <option value="">--Select Transmission--</option>
+            <option>Manual</option>
+            <option>Automatic</option>
+        </select>
+
+        <br><br>
+
+        <label>Owner</label><br>
+        <select name="owner" required>
+            <option value="">--Select Owner--</option>
+            <option>First Owner</option>
+            <option>Second Owner</option>
+            <option>Third Owner</option>
+            <option>Fourth & Above Owner</option>
+            <option>Test Drive Car</option>
+        </select>
+
+        <br><br>
+
+        <label>Mileage (km/l)</label><br>
+        <input type="number" step="0.01" name="mileage" placeholder="22.5" required>
+
+        <br><br>
+
+        <label>Engine (CC)</label><br>
+        <input type="number" name="engine" placeholder="1248" required>
+
+        <br><br>
+
+        <label>Max Power (BHP)</label><br>
+        <input type="number" step="0.01" name="max_power" placeholder="74" required>
+
+        <br><br>
+
+        <label>Torque (Nm)</label><br>
+        <input type="number" step="0.01" name="torque_nm" placeholder="190" required>
+
+        <br><br>
+
+        <label>Torque at RPM</label><br>
+        <input type="number" step="0.01" name="torque_rpm" placeholder="2000" required>
+
+        <br><br>
+
+        <label>Seats</label><br>
+        <select name="seats" required>
+            <option value="">--Select Seats--</option>
+            <option>2</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+            <option>7</option>
+            <option>8</option>
+            <option>9</option>
+            <option>10</option>
+            <option>14</option>
+        </select>
+
+        <br><br>
+
+        <input type="submit" value="Predict Price">
+
+    </form>
+
+    <hr>
+
+    <h2>Prediction Result</h2>
+
+    <p>
+    Prediction variable = {{ prediction }}
+    </p>
+
+</body>
+</html>
