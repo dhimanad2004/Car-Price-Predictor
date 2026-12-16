@@ -1,149 +1,150 @@
-Car Price Prediction
+# Car Price Prediction
 
-A Machine Learning-based Django web application developed to predict the selling price of used cars based on their specifications. The project involves data preprocessing, feature engineering, regression model development, and comparative evaluation to integrate the best-performing prediction model into an interactive web interface.
+An end-to-end Machine Learning-based Django web application developed to predict the selling price of used cars based on their specifications. The project combines data preprocessing, feature engineering, regression modelling, and model evaluation with an interactive web interface.
 
+🔗 **[View Live Demo](https://car-price-predictor-w1gb.onrender.com/)**
 
-LIVE LINK:- https://car-price-predictor-w1gb.onrender.com/
+## Features
 
-Features
+- **Car Price Prediction:** Estimates used car selling prices based on vehicle specifications.
+- **13 Input Features:** Uses vehicle details including brand, year, kilometers driven, fuel type, transmission, mileage, engine capacity, power, torque, and seating capacity.
+- **Interactive Web Interface:** Allows users to enter vehicle details and generate instant predictions.
+- **Data Preprocessing:** Includes feature cleaning, categorical encoding, and feature scaling.
+- **Model Comparison:** Evaluates Linear Regression and Random Forest Regressor.
+- **Model Evaluation:** Uses MAE, MSE, RMSE, and R² Score to compare model performance.
 
-• Car Price Prediction: Estimates the selling price of used cars based on vehicle specifications.
-• 13 Input Features: Uses brand, manufacturing year, kilometers driven, fuel type, seller type, transmission, owner, mileage, engine capacity, maximum power, torque, torque RPM, and seating capacity.
-• Interactive Web Interface: Allows users to enter vehicle details through a clean Django form (home.html) and generate instant price predictions.
-• Data Preprocessing: Includes feature cleaning, scaling, and categorical encoding.
-• Model Comparison: Evaluates Linear Regression and Random Forest Regressor.
-• Model Evaluation: Uses MAE, MSE, RMSE, and R² Score to compare model performance.
+## Tech Stack
 
-Tech Stack
+- **Programming Language:** Python 3.13
+- **Backend Framework:** Django 6.0
+- **Machine Learning:** Scikit-learn 1.8.0, Joblib
+- **Data Manipulation:** Pandas, NumPy
+- **Preprocessing:** StandardScaler, OneHotEncoder
+- **Model Evaluation:** MAE, MSE, RMSE, R² Score
+- **Frontend:** HTML, CSS, Bootstrap
+- **Deployment:** Render, Gunicorn, WhiteNoise
 
-• Backend Framework: Python 3.13, Django 6.0
-• Machine Learning: Scikit-learn 1.8.0, Joblib
-• Data Manipulation: Pandas, NumPy
-• Model Evaluation: MAE, MSE, RMSE, R² Score
-• Frontend: HTML, CSS, Bootstrap
-• Deployment: Railway, Gunicorn, WhiteNoise
+## Application Input Features
 
-Project Structure
+The application uses 13 vehicle attributes to predict the selling price.
 
-Show Code
-Download diagram SVG
+| Category | Input Features |
+|---|---|
+| Vehicle Information | Brand, Manufacturing Year |
+| Usage Information | Kilometers Driven, Owner |
+| Fuel & Transmission | Fuel Type, Seller Type, Transmission |
+| Engine Specifications | Mileage, Engine (CC), Max Power (BHP) |
+| Performance | Torque (Nm), Torque at RPM |
+| Seating | Seats |
 
-Application Input Features
+**Target Variable:** Selling Price
 
-The application uses the following 13 vehicle attributes to predict the selling price:
+## Machine Learning Workflow
 
-Category	Input Features
-Vehicle Information
-	Brand, Manufacturing Year
-Usage Information
-	Kilometers Driven, Owner
-Fuel & Transmission
-	Fuel Type, Seller Type, Transmission
-Engine Specifications
-	Mileage, Engine (CC), Max Power (BHP)
-Performance
-	Torque (Nm), Torque at RPM
-Seating
-	Seats
+1. **Data Loading:** Loaded and inspected the car price dataset using Pandas.
+2. **Data Cleaning:** Cleaned feature values and prepared categorical data.
+3. **Preprocessing:** Applied StandardScaler and OneHotEncoder for feature transformation.
+4. **Model Training:** Implemented Linear Regression and Random Forest Regressor.
+5. **Model Evaluation:** Compared both models using MAE, MSE, RMSE, and R² Score.
+6. **Model Selection:** Selected Random Forest Regressor and saved the trained model and preprocessing components for Django integration.
 
-Target Variable: Selling Price
-
-Machine Learning Workflow
-
-1. Data Loading: Loaded and inspected the car price dataset using Pandas.
-2. Data Cleaning: Cleaned feature strings and prepared categorical data.
-3. Preprocessing: Applied feature scaling (StandardScaler) and categorical encoding (OneHotEncoder).
-4. Model Training: Implemented Linear Regression and Random Forest Regressor.
-5. Model Evaluation: Compared both models using MAE, MSE, RMSE, and R² Score.
-6. Model Selection & Serialization: Selected Random Forest Regressor and exported the trained model and preprocessors inside car_price_model/ for Django inference in predictor/views.py.
-
-Model Evaluation & Comparison
+## Model Evaluation & Comparison
 
 The following results were obtained during model evaluation:
 
-Evaluation Metric	Linear Regression	Random Forest Regressor
-MAE
-	172020.99	67608.07
-MSE
-	1.094906e+11	2.240385e+10
-RMSE
-	330893.61	149679.16
-R² Score
-	0.8482	0.9689
+| Evaluation Metric | Linear Regression | Random Forest |
+|---|---:|---:|
+| MAE | 172020.99 | 67608.07 |
+| MSE | 1.094906 × 10¹¹ | 2.240385 × 10¹⁰ |
+| RMSE | 330893.61 | 149679.16 |
+| R² Score | 84.82% | **96.89%** |
 
+## Why Random Forest Regressor Was Selected
 
-Why Random Forest Regressor Was Selected
+**Selected Model: Random Forest Regressor**
 
-Random Forest Regressor was selected as the final model because it performed better across all evaluated metrics.
-• Higher R² Score: 96.89% compared to 84.82% for Linear Regression.
-• Lower MAE: 67608.07 compared to 172020.99.
-• Lower MSE: 2.24 × 10¹⁰ compared to 1.09 × 10¹¹.
-• Lower RMSE: 149679.16 compared to 330893.61.
-These results indicate that Random Forest Regressor provides better predictions with considerably lower errors than Linear Regression in this experiment.
-Selected Model: Random Forest Regressor
+Random Forest Regressor performed better across all evaluated metrics compared to Linear Regression.
 
-Application Workflow
+- **Higher R² Score:** 96.89% compared to 84.82%.
+- **Lower MAE:** 67,608.07 compared to 172,020.99.
+- **Lower MSE:** 2.24 × 10¹⁰ compared to 1.09 × 10¹¹.
+- **Lower RMSE:** 149,679.16 compared to 330,893.61.
 
-1. Users enter the 13 vehicle specifications on home.html.
-2. The predictor app processes and encodes the input data using the saved preprocessing pipeline in car_price_model/.
-3. The processed features are passed to the trained Random Forest model.
-4. The application displays the estimated selling price on the results page.
+These results indicate better predictive performance with considerably lower errors in this experiment.
 
-Installation & Local Setup
+## Application Workflow
 
+1. Users enter the 13 vehicle specifications through the Django web interface.
+2. The predictor application processes and encodes the input using the saved preprocessing components.
+3. Processed features are passed to the trained Random Forest model.
+4. The application displays the estimated selling price.
 
-Prerequisites
+## Installation & Local Setup
 
-• Python 3.13+
-• Git
+### Prerequisites
 
-1. Clone the Repository
+- Python 3.13+
+- Git
 
-bash
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/dhimanad2004/Car-Price-Predictor.git
 cd Car-Price-Predictor
-Use code with caution.
+```
 
-2. Create and Activate Virtual Environment
+### 2. Create and Activate Virtual Environment
 
-Windows:
-bash
+**Windows:**
+
+```bash
 python -m venv car_pred
 car_pred\Scripts\activate
-Use code with caution.
-macOS / Linux:
-bash
+```
+
+**macOS / Linux:**
+
+```bash
 python3 -m venv car_pred
 source car_pred/bin/activate
-Use code with caution.
+```
 
-3. Install Dependencies
+### 3. Install Dependencies
 
-bash
+```bash
 pip install -r requirements.txt
-Use code with caution.
+```
 
-4. Apply Database Migrations
+### 4. Apply Database Migrations
 
-bash
+```bash
 python manage.py migrate
-Use code with caution.
+```
 
-5. Run the Development Server
+### 5. Start the Development Server
 
-bash
+```bash
 python manage.py runserver
-Use code with caution.
-Open your browser and visit http://127.0.0.1:8000/ to use the application.
+```
 
-About
+Open your browser and visit:
 
-Car Price Prediction demonstrates the practical application of Machine Learning in estimating used vehicle prices. It combines data preprocessing, feature engineering, regression modelling, and model evaluation with a live Django prediction interface.
+```text
+http://127.0.0.1:8000/
+```
 
-LIVE LINK:- https://car-price-predictor-w1gb.onrender.com/
+## About
 
-Author
+Car Price Prediction demonstrates the practical application of Machine Learning in estimating used vehicle prices. It combines data preprocessing, feature engineering, regression modelling, model evaluation, and Django-based web application development.
 
-Ankush Dhiman
+## Live Demo
+
+🔗 **[Car Price Prediction – Live Application](https://car-price-predictor-w1gb.onrender.com/)**
+
+## Author
+
+**Ankush Dhiman**
+
 MCA | Aspiring Data Analyst & Machine Learning Enthusiast
-LinkedIn: https://www.linkedin.com/in/ankush-dhiman-1a162a390/
+
+LinkedIn: [Ankush Dhiman](https://www.linkedin.com/in/ankush-dhiman-1a162a390/)
